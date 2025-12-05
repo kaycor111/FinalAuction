@@ -1,0 +1,95 @@
+# Ignore everything by default
+*
+
+# Re-include only project files
+!app/
+!Dockerfile
+!docker-compose.yml
+!requirements.txt
+!README.md
+!.gitignore
+!*.env
+
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+*.log
+
+# Virtual environments
+env/
+venv/
+ENV/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Pydantic cache (rare)
+.pytest_cache/
+.cache/
+
+# -------------------------
+# FastAPI / Uvicorn / Build Artifacts
+# -------------------------
+dist/
+build/
+*.db
+
+# -------------------------
+# Environment & Secrets
+# -------------------------
+.env
+.env.*
+!.env.example
+
+# -------------------------
+# Docker
+# -------------------------
+# Docker build artifacts
+*.pid
+*.pid.lock
+docker-compose.override.yml
+docker-volume/
+
+# -------------------------
+# OS-specific
+# -------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# -------------------------
+# VSCode
+# -------------------------
+.vscode/
+*.code-workspace
+
+# -------------------------
+# IDEs / Editors
+# -------------------------
+.idea/
+*.iml
+
+# -------------------------
+# Node (if frontend added later)
+# -------------------------
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log

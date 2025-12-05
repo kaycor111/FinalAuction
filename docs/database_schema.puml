@@ -1,0 +1,89 @@
+@startuml Database
+title Auction E-Commerce System - Database Schema
+
+skinparam entityStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+' =======================================
+' ENTITIES
+' =======================================
+
+entity "User" as User {
+    * user_id : UUID <<PK>>
+    --
+    username : string <<UNIQUE>>
+    password_hash : string
+    first_name : string
+    last_name : string
+    address_street : string
+    address_number : string
+    address_city : string
+    address_country : string
+    address_postal_code : string
+}
+
+entity "Item" as Item {
+    * item_id : UUID <<PK>>
+    --
+    seller_id : UUID <<FK>>
+    title : string
+    description : string
+    keywords : string
+    quantity : int
+    condition : string
+}
+
+entity "Auction" as Auction {
+    * auction_id : UUID <<PK>>
+    --
+    item_id : UUID <<FK>>
+    auction_type : string  // FORWARD | DUTCH
+    start_price : int
+    current_price : int
+    reserve_price : int
+    end_time : timestamp?
+    dutch_step : int?
+    dutch_step_interval_seconds : int?
+    status : string
+    winner_user_id : UUID?
+}
+
+entity "Bid" as Bid {
+    * bid_id : UUID <<PK>>
+    --
+    auction_id : UUID <<FK>>
+    bidder_id : UUID <<FK>>
+    amount : int
+    timestamp : timestamp
+}
+
+' =======================================
+' LAYOUT CONTROL
+' =======================================
+
+' Position entities manually for clarity
+User -[hidden]-> Item
+Item -[hidden]-> Auction
+Auction -[hidden]-> Bid
+
+' =======================================
+' RELATIONSHIPS (CLEAN, ORGANIZED ARROWS)
+' =======================================
+
+User ||--o{ Item : "sells" 
+Item::seller_id --> User::user_id
+
+Item ||--o{ Auction : "has auctions"
+Auction::item_id --> Item::item_id
+
+Auction ||--o{ Bid : "receives"
+Bid::auction_id --> Auction::auction_id
+
+User ||--o{ Bid : "places"
+Bid::bidder_id --> User::user_id
+
+User ||--o{ Auction : "may win"
+Auction::winner_user_id --> User::user_id
+
+@enduml

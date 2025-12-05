@@ -1,0 +1,60 @@
+@startuml Microservice 
+title Auction E-Commerce System - Microservice Deployment View
+
+skinparam componentStyle rectangle
+skinparam nodesep 50
+skinparam ranksep 50
+skinparam shadowing false
+
+' ==========================
+' CLIENT / FRONTEND
+' ==========================
+actor Client as "User / Frontend\n(Web / Mobile / SPA)"
+
+node "API Gateway\n(or Frontend Router)" as APIGW {
+}
+
+' ==========================
+' MICROSERVICES
+' ==========================
+node "Auth Service\n(FastAPI Container)" as AuthSvc {
+  [auth_service.py\nAuthService]
+  [auth routes\n/auth/*]
+}
+
+node "Item Service\n(FastAPI Container)" as ItemSvc {
+  [item/catalogue logic\n(Items)]
+  [item routes\n/items/*]
+}
+
+node "Auction Service\n(FastAPI Container)" as AuctionSvc {
+  [auction_service.py\nAuctionService]
+  [auction routes\n/auctions/*]
+}
+
+' ==========================
+' DATABASE
+' ==========================
+database "PostgreSQL\n(auction_db)" as DB {
+  [Users Table]
+  [Items Table]
+  [Auctions Table]
+  [Bids Table]
+}
+
+' ==========================
+' COMMUNICATION FLOWS
+' ==========================
+
+Client --> APIGW : HTTPS\n(JSON over HTTP)
+
+APIGW --> AuthSvc : /auth/*\n(Sign-Up, Token)
+APIGW --> ItemSvc : /items/*\n(Item creation, catalogue search)
+APIGW --> AuctionSvc : /auctions/*\n(Forward/Dutch bidding)
+
+' Services talk to the shared database
+AuthSvc --> DB : CRUD Users\nvia ORM
+ItemSvc --> DB : CRUD Items\nvia ORM
+AuctionSvc --> DB : CRUD Auctions/Bids\nvia ORM
+
+@enduml

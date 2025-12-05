@@ -4,6 +4,8 @@
 # Re-include only project files
 !app/
 !app/**
+!docs/
+!docs/**
 !Dockerfile
 !docker-compose.yml
 !requirements.txt

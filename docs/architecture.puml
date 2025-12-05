@@ -1,0 +1,60 @@
+@startuml System Architecture Diagram
+title Auction E-Commerce Backend - System Architecture
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+' ==== CLIENT LAYER ====
+actor Client as "User / Frontend\n(Web, Mobile, Swagger UI)"
+
+' ==== API LAYER ====
+node "FastAPI Application\n(app.main:app)" as APILayer {
+  
+  package "Routes Layer\n(HTTP Controllers)" as Routes {
+    [auth.py\nAuth Routes] as AuthRoute
+    [items.py\nItem Routes] as ItemRoute
+    [auctions.py\nAuction Routes] as AuctionRoute
+  }
+
+  package "Services Layer\n(Business Logic)" as Services {
+    [auth_service.py\nAuthService] as AuthService
+    [auction_service.py\nAuctionService] as AuctionService
+  }
+
+  package "Data Layer" as DataLayer {
+    [models.py\nSQLAlchemy ORM Models] as Models
+    database "PostgreSQL\n(auction_db)" as Postgres
+  }
+}
+
+' ==== FLOWS ====
+
+Client --> APILayer : HTTP Requests\n(JSON over HTTP)
+
+APILayer --> AuthRoute
+APILayer --> ItemRoute
+APILayer --> AuctionRoute
+
+AuthRoute --> AuthService
+ItemRoute --> AuctionService
+AuctionRoute --> AuctionService
+
+AuthService --> Models
+AuctionService --> Models
+
+Models --> Postgres
+
+Postgres --> Models
+Models --> AuthService
+Models --> AuctionService
+
+AuthService --> AuthRoute
+AuctionService --> AuctionRoute
+AuthRoute --> APILayer
+ItemRoute --> APILayer
+AuctionRoute --> APILayer
+
+APILayer --> Client : HTTP Responses\n(JSON)
+
+@enduml

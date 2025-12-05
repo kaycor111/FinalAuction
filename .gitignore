@@ -3,6 +3,7 @@
 
 # Re-include only project files
 !app/
+!app/**
 !Dockerfile
 !docker-compose.yml
 !requirements.txt
